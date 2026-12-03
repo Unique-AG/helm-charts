@@ -34,6 +34,14 @@ CRDs in `crds/` are installed by Helm on `helm install` but are **not** upgraded
 kubectl apply --server-side --force-conflicts -f charts/agent-sandbox-controller/crds/
 ```
 
+### Upgrading to 1.0.12
+
+Apply the new CRDs before upgrading the chart (see [CRDs](#crds)). They only add fields. Upstream v1.0.2 to v1.0.12 also change behaviour in three places:
+
+- **Sandbox name length** (upstream v1.0.6): the `Sandbox` CRD rejects names longer than 63 characters when `spec.service` is `true`, on create and on every update, including status updates. Such Sandboxes never became Ready. Unset `spec.service` on them or recreate them with a shorter name.
+- **Path-routing response rewriting** (upstream v1.0.11): with `--path-routing-prefix` in `router.extraArgs`, the router now rewrites upstream `Set-Cookie` `Path` attributes and self-targeting `Location` redirects under the prefix, so cookies scoped to `/` no longer reach paths outside it. Add `--path-routing-rewrite-responses=false` to `router.extraArgs` to keep the old behaviour.
+- **`agent_sandboxes` metric** (upstream v1.0.11): the gauge gains an `operating_mode` label (`Running` or `Suspended`). Aggregate raw queries and alerts with `sum by (...)`.
+
 ### Upgrading to 1.x (v1alpha1 removal)
 
 Upstream v1.0.0 removes the `v1alpha1` API and the conversion webhook. Direct upgrades from chart 0.4.x are **not supported** — the API server rejects CRDs that drop a version still listed in `status.storedVersions`. Read the upstream [API Migration Guide](https://agent-sandbox.sigs.k8s.io/docs/getting_started/api-migration-guide/) before applying.

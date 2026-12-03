@@ -22,4 +22,6 @@ annotations:
     - kind: changed
       description: Upstream v1.0.6 adds a CEL rule to the Sandbox CRD that rejects names longer than 63 characters when spec.service is true, including on updates of existing Sandboxes.
     - kind: changed
+      description: Upstream v1.0.11 rewrites Set-Cookie paths and Location redirects under --path-routing-prefix by default; set --path-routing-rewrite-responses=false in router.extraArgs to keep the old behaviour (see README).
+    - kind: changed
       description: Upstream v1.0.11 adds the operating_mode label to the agent_sandboxes gauge; aggregate raw queries with sum by (...).
