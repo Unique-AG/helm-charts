@@ -4,14 +4,14 @@ Helm chart for the Agent Sandbox controller — a Kubernetes CRD and controller 
 
 Upstream project: https://github.com/kubernetes-sigs/agent-sandbox
 
-![Version: 1.0.1](https://img.shields.io/badge/Version-1.0.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v1.0.1](https://img.shields.io/badge/AppVersion-v1.0.1-informational?style=flat-square)
+![Version: 1.0.12](https://img.shields.io/badge/Version-1.0.12-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v1.0.12](https://img.shields.io/badge/AppVersion-v1.0.12-informational?style=flat-square)
 
 ## Installation
 
 Releases are published as OCI artifacts to GHCR.
 
 ```sh
-helm install my-agent-sandbox-controller oci://ghcr.io/unique-ag/helm-charts/agent-sandbox-controller --version 1.0.1
+helm install my-agent-sandbox-controller oci://ghcr.io/unique-ag/helm-charts/agent-sandbox-controller --version 1.0.12
 ```
 
 ## Implementation Details
@@ -74,8 +74,8 @@ The Python SDK tunnel mode auto-discovers a service named `sandbox-router-svc`. 
 | extensions | object | `{"enabled":true}` | Enable the upstream sandbox extensions controller (`SandboxClaim`, `SandboxTemplate`, `SandboxWarmPool`). |
 | extensions.enabled | bool | `true` | Toggle the extensions controller and its RBAC. |
 | fullnameOverride | string | `""` | This is to override the full name. |
-| image | object | `{"digest":"sha256:e1787f95cda406e2d81322e8637b6dfa2d77514fbbd0536a872b8e5d409b7154","pullPolicy":"IfNotPresent","repository":"registry.k8s.io/agent-sandbox/agent-sandbox-controller","tag":""}` | Container image used by the controller. |
-| image.digest | string | `"sha256:e1787f95cda406e2d81322e8637b6dfa2d77514fbbd0536a872b8e5d409b7154"` | Pin a specific image by digest. Recommended for supply-chain integrity. |
+| image | object | `{"digest":"sha256:b0ee91a42129919179baf5f429979fee3ab1a3dac6855110b4648a6ff4b44103","pullPolicy":"IfNotPresent","repository":"registry.k8s.io/agent-sandbox/agent-sandbox-controller","tag":""}` | Container image used by the controller. |
+| image.digest | string | `"sha256:b0ee91a42129919179baf5f429979fee3ab1a3dac6855110b4648a6ff4b44103"` | Pin a specific image by digest. Recommended for supply-chain integrity. |
 | image.pullPolicy | string | `"IfNotPresent"` | This sets the pull policy for images. |
 | image.repository | string | `"registry.k8s.io/agent-sandbox/agent-sandbox-controller"` | This sets the image repository. |
 | image.tag | string | `""` | Overrides the image tag whose default is the chart appVersion. |
@@ -96,15 +96,15 @@ The Python SDK tunnel mode auto-discovers a service named `sandbox-router-svc`. 
 | podSecurityContext | object | `{"fsGroup":65532,"runAsGroup":65532,"runAsNonRoot":true,"runAsUser":65532,"seccompProfile":{"type":"RuntimeDefault"}}` | Pod-level security context applied to the controller pod. |
 | replicaCount | int | `1` | Number of controller replicas. Leader election is used to elect a single active leader. |
 | resources | object | `{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}` | Controller container resource requests and limits. |
-| router | object | `{"cache":{"enabled":false},"containerPort":8080,"containerSecurityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000},"enabled":true,"extraArgs":[],"image":{"digest":"sha256:25b1a09396306eb056ea5b81d6b5ac96ae685e785eb45c84b6416e7d7fac938e","pullPolicy":"IfNotPresent","repository":"registry.k8s.io/agent-sandbox/sandbox-router-go","tag":""},"livenessProbe":{"initialDelaySeconds":5,"path":"/healthz","periodSeconds":10},"networkPolicy":{"egress":{"sandboxNamespaceSelector":{},"sandboxPort":8888},"enabled":true,"ingress":{"allowedCIDRs":[],"allowedSources":[]}},"podSecurityContext":{"fsGroup":1000,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}},"proxyTimeoutSeconds":180,"readinessProbe":{"initialDelaySeconds":1,"path":"/readyz","periodSeconds":5},"replicaCount":2,"resources":{"limits":{"cpu":"250m","memory":"512Mi"},"requests":{"cpu":"250m","memory":"512Mi"}},"service":{"name":"","port":8080,"type":"ClusterIP"},"topologySpreadConstraints":{"enabled":true,"maxSkew":1,"topologyKey":"topology.kubernetes.io/zone","whenUnsatisfiable":"ScheduleAnyway"},"upstreamMaxRetries":3}` | Sandbox router subchart configuration. The router proxies traffic to sandbox pods and is required for the Python SDK tunnel mode. |
+| router | object | `{"cache":{"enabled":false},"containerPort":8080,"containerSecurityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000},"enabled":true,"extraArgs":[],"image":{"digest":"sha256:d7e49efcb745dc8158b1e654d5acfb4f2bf252831a7b922f9c7ae4732977ff4b","pullPolicy":"IfNotPresent","repository":"registry.k8s.io/agent-sandbox/sandbox-router-go","tag":""},"livenessProbe":{"initialDelaySeconds":5,"path":"/healthz","periodSeconds":10},"networkPolicy":{"egress":{"sandboxNamespaceSelector":{},"sandboxPort":8888},"enabled":true,"ingress":{"allowedCIDRs":[],"allowedSources":[]}},"podSecurityContext":{"fsGroup":1000,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}},"proxyTimeoutSeconds":180,"readinessProbe":{"initialDelaySeconds":1,"path":"/readyz","periodSeconds":5},"replicaCount":2,"resources":{"limits":{"cpu":"250m","memory":"512Mi"},"requests":{"cpu":"250m","memory":"512Mi"}},"service":{"name":"","port":8080,"type":"ClusterIP"},"topologySpreadConstraints":{"enabled":true,"maxSkew":1,"topologyKey":"topology.kubernetes.io/zone","whenUnsatisfiable":"ScheduleAnyway"},"upstreamMaxRetries":3}` | Sandbox router subchart configuration. The router proxies traffic to sandbox pods and is required for the Python SDK tunnel mode. |
 | router.cache | object | `{"enabled":false}` | Pod-IP cache: the router watches sandbox pods and dials the live pod IP instead of resolving DNS per request. |
 | router.cache.enabled | bool | `false` | Enable the cache. Creates a router ServiceAccount plus a ClusterRole to get/list/watch pods cluster-wide, and (with the NetworkPolicy) allows egress to the API server. Disabled means DNS-only routing. |
 | router.containerPort | int | `8080` | Container port the router proxy listens on inside the pod. |
 | router.containerSecurityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000}` | Container-level security context applied to the router container. |
 | router.enabled | bool | `true` | Toggle the sandbox router deployment, service, and network policy. |
 | router.extraArgs | list | `[]` | Additional router flags (e.g. `--path-routing-prefix`, `--cluster-domain`). |
-| router.image | object | `{"digest":"sha256:25b1a09396306eb056ea5b81d6b5ac96ae685e785eb45c84b6416e7d7fac938e","pullPolicy":"IfNotPresent","repository":"registry.k8s.io/agent-sandbox/sandbox-router-go","tag":""}` | Container image used by the router (official Go router). |
-| router.image.digest | string | `"sha256:25b1a09396306eb056ea5b81d6b5ac96ae685e785eb45c84b6416e7d7fac938e"` | Pin a specific router image by digest. |
+| router.image | object | `{"digest":"sha256:d7e49efcb745dc8158b1e654d5acfb4f2bf252831a7b922f9c7ae4732977ff4b","pullPolicy":"IfNotPresent","repository":"registry.k8s.io/agent-sandbox/sandbox-router-go","tag":""}` | Container image used by the router (official Go router). |
+| router.image.digest | string | `"sha256:d7e49efcb745dc8158b1e654d5acfb4f2bf252831a7b922f9c7ae4732977ff4b"` | Pin a specific router image by digest. |
 | router.image.pullPolicy | string | `"IfNotPresent"` | This sets the pull policy for the router image. |
 | router.image.repository | string | `"registry.k8s.io/agent-sandbox/sandbox-router-go"` | This sets the router image repository. |
 | router.image.tag | string | `""` | Overrides the router image tag whose default is the chart appVersion. |
